@@ -43,8 +43,6 @@ code { padding: .1em .35em; border-radius: .35em; background: rgba(11, 116, 110,
 .hero .button.primary { color: #093f3d; background: #9ce0d5; }
 .button.secondary { border-color: #aac1be; background: transparent; }
 .hero .button.secondary { border-color: rgba(255,255,255,.45); color: white; }
-.model-note { margin: 26px 0 0; color: #c1d9d6; font-size: .92rem; }
-.model-note span { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: #86dccc; box-shadow: 0 0 0 6px rgba(134,220,204,.12); }
 .hero code { background: rgba(255,255,255,.12); }
 .disclaimer { padding: 26px; border: 1px solid rgba(255,255,255,.2); border-radius: 18px; background: rgba(4, 32, 38, .34); backdrop-filter: blur(12px); }
 .disclaimer strong { font-size: 1.04rem; }

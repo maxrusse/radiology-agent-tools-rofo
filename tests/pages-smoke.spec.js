@@ -1,7 +1,7 @@
 const { test, expect } = require("@playwright/test");
 
 test("overview page has working assets and application links", async ({ page, request }, testInfo) => {
-  await page.goto("/");
+  await page.goto("./");
   await expect(page).toHaveTitle("Radiology Agent Tools");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Bosniak-Klassifikation");
   await expect(page.getByRole("link", { name: "Bosniak-Rechner öffnen" }).first()).toBeVisible();
@@ -17,16 +17,16 @@ test("overview page has working assets and application links", async ({ page, re
     expect(await images.nth(index).evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true);
   }
 
-  const bosniakResponse = await request.get("/bosniak/");
+  const bosniakResponse = await request.get("./bosniak/");
   expect(bosniakResponse.ok()).toBe(true);
-  const cssResponse = await request.get("/assets/site.css");
+  const cssResponse = await request.get("./assets/site.css");
   expect(cssResponse.ok()).toBe(true);
 
   await page.screenshot({ path: testInfo.outputPath("overview.png"), fullPage: true });
 });
 
 test("Bosniak demo responds to a category IV input", async ({ page }, testInfo) => {
-  await page.goto("/bosniak/");
+  await page.goto("./bosniak/");
   await expect(page).toHaveTitle("Bosniak 2019 Rechner");
   await page.locator('select[name="applicability"]').selectOption("yes");
   await page.locator('select[name="differentials"]').selectOption("yes");

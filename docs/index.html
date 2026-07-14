@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Radiology Agent Tools: Bosniak-2019-Rechner und lokale TotalSegmentator-Webapp, erzeugt mit gpt-5.6-sol.">
+    <title>Radiology Agent Tools</title>
+    <link rel="stylesheet" href="./assets/site.css">
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a class="brand" href="#top">Radiology Agent Tools</a>
+        <div class="nav-links">
+          <a href="#apps">Apps</a>
+          <a href="#english">English</a>
+          <a href="https://github.com/maxrusse/radiology-agent-tools-rofo">GitHub</a>
+        </div>
+      </nav>
+      <div class="hero-grid" id="top">
+        <div>
+          <p class="eyebrow">Open-Source-Repository</p>
+          <h1>Zwei radiologische Agenten-Tools, transparent dokumentiert.</h1>
+          <p class="lead">Quell-Snapshots der erzeugten Anwendungen und getrennte portable Fassungen für die lokale Nutzung.</p>
+          <div class="actions">
+            <a class="button primary" href="./bosniak/">Bosniak live öffnen</a>
+            <a class="button secondary" href="https://github.com/maxrusse/radiology-agent-tools-rofo">Quellcode ansehen</a>
+          </div>
+          <p class="model-note"><span></span> Beide Anwendungen: <code>gpt-5.6-sol</code> · Reasoning <code>xhigh</code></p>
+        </div>
+        <aside class="disclaimer" aria-label="Medizinischer Hinweis">
+          <strong>Technische Beispiele</strong>
+          <p>Kein zugelassenes Medizinprodukt. Keine eigenständige klinische Entscheidung. Ergebnisse immer am Originaldatensatz fachlich prüfen.</p>
+        </aside>
+      </div>
+    </header>
+
+    <main>
+      <section class="section intro" id="apps">
+        <p class="eyebrow">Anwendungen</p>
+        <h2>Live im Browser oder datenschutzgerecht lokal</h2>
+        <p>Der statische Bosniak-Rechner läuft vollständig auf GitHub Pages. TotalSegmentator bleibt wegen DICOM-Daten, Modellgewichten, Hardwarebedarf und lokalem Backend auf dem eigenen Rechner.</p>
+      </section>
+
+      <section class="app-card bosniak-card">
+        <div class="app-copy">
+          <span class="pill">Live · offlinefähig</span>
+          <h2>Bosniak-2019-Rechner</h2>
+          <p>Strukturierte CT-/MRT-Merkmalsauswahl mit Kategorie, kurzer Begründung, sichtbarer Entscheidungslogik und medizinischem Disclaimer.</p>
+          <ul>
+            <li>Kein Build-Schritt, keine Datenübertragung</li>
+            <li>Getrennte, automatisiert getestete Fachlogik</li>
+            <li>Direkt lokal oder auf GitHub Pages nutzbar</li>
+          </ul>
+          <div class="actions">
+            <a class="button primary" href="./bosniak/">Rechner starten</a>
+            <a class="text-link" href="https://github.com/maxrusse/radiology-agent-tools-rofo/tree/main/portable-apps/bosniak-calculator">Portable Fassung →</a>
+          </div>
+        </div>
+        <figure class="shot portrait">
+          <img src="./assets/bosniak-app.png" alt="Deutschsprachige Oberfläche des Bosniak-2019-Rechners" width="1209" height="1681">
+          <figcaption>Vom Repository-Ersteller bereitgestellte App-Darstellung.</figcaption>
+        </figure>
+      </section>
+
+      <section class="app-card total-card">
+        <figure class="shot landscape">
+          <img src="./assets/totalsegmentator-app.png" alt="Deutschsprachige lokale TotalSegmentator-Webapp mit DICOM-Auswahl, Viewer und Ergebnissen" width="2277" height="1776">
+          <figcaption>Lokale Anwendung; keine Bilddaten werden auf GitHub Pages verarbeitet.</figcaption>
+        </figure>
+        <div class="app-copy">
+          <span class="pill local">Nur lokal</span>
+          <h2>TotalSegmentator Lokal</h2>
+          <p>DICOM-Serien prüfen und auswählen, Segmentierung lokal ausführen, farbige Masken kontrollieren, Volumina berechnen sowie AI-RADS und PDF-Bericht dokumentieren.</p>
+          <ul>
+            <li>Projektlokale <code>.venv</code> und konfigurierbare Pfade</li>
+            <li>Synthetische DICOM-Tests ohne Modellgewichte</li>
+            <li>TotalSegmentator 2.15.0 als Referenzversion</li>
+          </ul>
+          <a class="button secondary" href="https://github.com/maxrusse/radiology-agent-tools-rofo/tree/main/portable-apps/totalsegmentator">Lokale Anleitung öffnen</a>
+        </div>
+      </section>
+
+      <section class="section split">
+        <div>
+          <p class="eyebrow">Quell-Snapshots</p>
+          <h2>Erzeugter Anwendungsstand</h2>
+          <p><code>original-output/</code> enthält die beiden Quell-Snapshots. Nur der Benutzername in absoluten Pfaden wurde redigiert; Ausschlüsse und Prüfsummen sind dokumentiert.</p>
+          <a class="text-link" href="https://github.com/maxrusse/radiology-agent-tools-rofo/tree/main/original-output">Original-Snapshots ansehen →</a>
+        </div>
+        <div>
+          <p class="eyebrow">Anpassbare Fassungen</p>
+          <h2>Portabel und klar anpassbar</h2>
+          <p><code>portable-apps/</code> trennt lokale Konfiguration von Quellcode und enthält Setup-, Test- und Anpassungsanleitungen.</p>
+          <a class="text-link" href="https://github.com/maxrusse/radiology-agent-tools-rofo/tree/main/portable-apps">Portable Apps ansehen →</a>
+        </div>
+      </section>
+
+      <section class="section english" id="english" lang="en">
+        <p class="eyebrow">English summary</p>
+        <h2>Source snapshots and reusable local editions</h2>
+        <p>The Bosniak v2019 calculator runs entirely in the browser. The TotalSegmentator application stays local because it requires a Python backend, model weights, suitable hardware, and privacy-sensitive DICOM input. Both applications were generated with <code>gpt-5.6-sol</code> at <code>xhigh</code> reasoning effort.</p>
+        <div class="actions">
+          <a class="button primary" href="./bosniak/">Open Bosniak demo</a>
+          <a class="button secondary" href="https://github.com/maxrusse/radiology-agent-tools-rofo/blob/main/README.en.md">Full English README</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Apache-2.0 · Technical demonstration · <a href="https://github.com/maxrusse/radiology-agent-tools-rofo/blob/main/PROVENANCE.md">Provenance</a></p>
+    </footer>
+  </body>
+</html>

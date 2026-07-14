@@ -1,0 +1,62 @@
+name: Windows CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: portable-apps/totalsegmentator/requirements.txt
+
+      - name: Install JavaScript test dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install chromium
+
+      - name: Install Python dependencies
+        run: python -m pip install -r portable-apps/totalsegmentator/requirements.txt
+
+      - name: Bosniak logic tests
+        run: node portable-apps/bosniak-calculator/tests/bosniak.test.js
+
+      - name: TotalSegmentator synthetic DICOM tests
+        env:
+          PYTHONPATH: portable-apps/totalsegmentator
+        run: python -m pytest -q portable-apps/totalsegmentator/tests
+
+      - name: Repository policy and manifest
+        shell: pwsh
+        run: ./scripts/verify_repository.ps1
+
+      - name: Pages interaction and responsive screenshots
+        run: npm run test:pages
+
+      - name: Upload browser test evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pages-smoke-${{ github.run_id }}
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 14

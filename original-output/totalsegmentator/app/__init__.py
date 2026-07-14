@@ -1,0 +1,2 @@
+"""Lokale TotalSegmentator-Webanwendung."""
+

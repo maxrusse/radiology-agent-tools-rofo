@@ -1,0 +1,4 @@
+/goal
+Erstelle eine deutschsprachige, lokal ausführbare Webapp für TotalSegmentator. DICOM-Ordner sollen zuverlässig eingelesen, passende CT- oder MRT-Serien erkannt, ausgewählt und vor der Verarbeitung geprüft werden. Die Anwendung soll die Segmentierung lokal ausführen und Eingabebilder sowie farbige Masken in radiologisch korrekter Bildausrichtung gemeinsam darstellen. Einfache Viewer-Steuerungen für Kontrast, Zoom, Schichtnavigation und Spiegelung sollen die Beurteilung erleichtern.
+
+Berechne die Volumina der Masken und stelle sie kompakt dar. Eine AI-RADS-Bewertung nach Russe et al. soll mit einem Score von 1 bis 5 dokumentiert werden. Übernimm Bewertung, Volumina und Herkunft der Werte in einen verständlichen PDF-Bericht. Gestalte die Anwendung mit modernem Webdesign und gut lesbar. Eingabe, Status, Viewer und Ergebnisübersicht sollen übersichtlich zusammenliegen. Testdaten: C:\Users\<USERNAME>\code\work\TCIA_LIDC-IDRI\lidc_idri.

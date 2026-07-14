@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>TotalSegmentator Lokal</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="brand-copy">
+        <h1>TotalSegmentator Lokal</h1>
+        <p>DICOM-Prüfung und Segmentierungsbefund</p>
+      </div>
+      <div class="system-indicator" id="systemIndicator" role="status">
+        <span class="status-dot"></span>
+        <span id="systemText">System wird geprüft</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="input-panel panel" aria-labelledby="inputTitle">
+        <div class="panel-heading">
+          <span class="step-number">1</span>
+          <div>
+            <h2 id="inputTitle">Eingabe</h2>
+            <p>DICOM-Serie wählen</p>
+          </div>
+        </div>
+
+        <form id="scanForm" class="path-form">
+          <label for="dicomPath">Lokaler DICOM-Ordner</label>
+          <textarea id="dicomPath" rows="3" spellcheck="false" required></textarea>
+          <button class="button primary full" id="scanButton" type="submit">Ordner einlesen</button>
+        </form>
+
+        <div class="scan-summary hidden" id="scanSummary"></div>
+        <div class="suggestion-list hidden" id="suggestionList"></div>
+
+        <section class="series-section" aria-labelledby="seriesTitle">
+          <div class="section-line">
+            <h3 id="seriesTitle">Erkannte Serien</h3>
+            <span class="count" id="seriesCount">0</span>
+          </div>
+          <div class="series-list" id="seriesList">
+            <div class="empty-compact">Noch keine Daten eingelesen.</div>
+          </div>
+        </section>
+      </aside>
+
+      <section class="viewer-panel panel" aria-labelledby="viewerTitle">
+        <div class="viewer-heading">
+          <div class="panel-heading compact">
+            <span class="step-number">2</span>
+            <div>
+              <h2 id="viewerTitle">Viewer</h2>
+              <p id="viewerSeriesLabel">Keine Serie geladen</p>
+            </div>
+          </div>
+          <div class="viewer-meta" id="viewerMeta">LPS · axial · radiologisch</div>
+        </div>
+
+        <div class="viewer-toolbar" aria-label="Viewer-Steuerung">
+          <label class="select-control">
+            <span>Fenster</span>
+            <select id="windowPreset">
+              <option value="auto">Automatisch</option>
+              <option value="soft">Weichteil</option>
+              <option value="lung">Lunge</option>
+              <option value="bone">Knochen</option>
+            </select>
+          </label>
+          <label class="range-control">
+            <span>Level <output id="levelValue">40</output></span>
+            <input id="levelRange" type="range" min="-1500" max="2000" value="40" step="1" />
+          </label>
+          <label class="range-control">
+            <span>Breite <output id="widthValue">400</output></span>
+            <input id="widthRange" type="range" min="1" max="4000" value="400" step="1" />
+          </label>
+          <div class="zoom-control" aria-label="Zoom">
+            <button class="icon-button" id="zoomOut" type="button" title="Verkleinern" aria-label="Verkleinern">−</button>
+            <output id="zoomValue">100 %</output>
+            <button class="icon-button" id="zoomIn" type="button" title="Vergrößern" aria-label="Vergrößern">+</button>
+            <button class="icon-button reset-button" id="resetView" type="button" title="Ansicht zurücksetzen" aria-label="Ansicht zurücksetzen">↺</button>
+          </div>
+          <label class="toggle-control">
+            <input id="mirrorToggle" type="checkbox" />
+            <span>Horizontal spiegeln</span>
+          </label>
+        </div>
+
+        <div class="viewport" id="viewport">
+          <div class="viewer-empty" id="viewerEmpty">
+            <div class="empty-grid" aria-hidden="true"></div>
+            <strong>Keine Serie geladen</strong>
+          </div>
+          <div class="image-stage hidden" id="imageStage">
+            <img id="sliceImage" alt="Axiale DICOM-Schicht mit Segmentierungsmasken" draggable="false" />
+          </div>
+          <span class="orientation top" id="orientTop">A</span>
+          <span class="orientation right" id="orientRight">L</span>
+          <span class="orientation bottom" id="orientBottom">P</span>
+          <span class="orientation left" id="orientLeft">R</span>
+          <div class="viewport-caption" id="viewportCaption">LPS · radiologische Darstellung</div>
+        </div>
+
+        <div class="slice-controls">
+          <button class="icon-button" id="slicePrev" type="button" title="Vorherige Schicht" aria-label="Vorherige Schicht">‹</button>
+          <label class="slice-range">
+            <span>Schicht <output id="sliceValue">0 / 0</output></span>
+            <input id="sliceRange" type="range" min="0" max="0" value="0" />
+          </label>
+          <button class="icon-button" id="sliceNext" type="button" title="Nächste Schicht" aria-label="Nächste Schicht">›</button>
+          <label class="range-control opacity-control">
+            <span>Masken <output id="opacityValue">55 %</output></span>
+            <input id="opacityRange" type="range" min="0" max="100" value="55" />
+          </label>
+        </div>
+      </section>
+
+      <aside class="results-panel panel" aria-labelledby="resultsTitle">
+        <div class="panel-heading">
+          <span class="step-number">3</span>
+          <div>
+            <h2 id="resultsTitle">Auswertung</h2>
+            <p>Verarbeitung und Bericht</p>
+          </div>
+        </div>
+
+        <section class="run-section">
+          <div class="section-line"><h3>Segmentierung</h3></div>
+          <div class="segmentation-options">
+            <label>
+              <span>Rechengerät</span>
+              <select id="deviceSelect">
+                <option value="auto">Automatisch</option>
+                <option value="gpu">GPU</option>
+                <option value="cpu">CPU</option>
+              </select>
+            </label>
+            <label class="toggle-control switch-line">
+              <input id="fastToggle" type="checkbox" checked />
+              <span>Schnellmodus (3 mm)</span>
+            </label>
+          </div>
+          <button class="button action full" id="segmentButton" type="button" disabled>Segmentierung starten</button>
+          <div class="job-status" id="jobStatus" aria-live="polite">
+            <div class="status-row"><span id="jobState">Bereit für eine Serie</span><span id="jobProgress">0 %</span></div>
+            <div class="progress-track"><span id="progressBar"></span></div>
+            <p id="jobMessage">Keine Serie vorbereitet.</p>
+            <pre class="error-box hidden" id="errorBox"></pre>
+          </div>
+        </section>
+
+        <section class="volume-section">
+          <div class="section-line">
+            <h3>Maskenvolumina</h3>
+            <span class="count" id="maskCount">0</span>
+          </div>
+          <input class="search-input" id="maskSearch" type="search" placeholder="Struktur filtern" aria-label="Struktur filtern" />
+          <div class="volume-table-wrap">
+            <table class="volume-table">
+              <thead><tr><th>Maske</th><th>ml</th><th aria-label="Sichtbarkeit"></th></tr></thead>
+              <tbody id="volumeTableBody"><tr><td colspan="3" class="empty-cell">Noch keine Volumina.</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="airads-section">
+          <div class="section-line"><h3>AI-RADS nach Russe et al.</h3></div>
+          <div class="score-control" id="scoreControl" role="radiogroup" aria-label="AI-RADS-Score">
+            <label><input type="radio" name="airads" value="1" /><span>1</span></label>
+            <label><input type="radio" name="airads" value="2" /><span>2</span></label>
+            <label><input type="radio" name="airads" value="3" checked /><span>3</span></label>
+            <label><input type="radio" name="airads" value="4" /><span>4</span></label>
+            <label><input type="radio" name="airads" value="5" /><span>5</span></label>
+          </div>
+          <p class="score-description" id="scoreDescription">Eingeschränkt zuverlässig · gezielte Kontrolle erforderlich.</p>
+          <label class="field-label">Bewertet durch<input id="evaluatorInput" type="text" maxlength="160" /></label>
+          <label class="field-label">Kommentar<textarea id="commentInput" rows="3" maxlength="4000"></textarea></label>
+          <button class="button report full" id="reportButton" type="button" disabled>PDF-Bericht erstellen</button>
+        </section>
+      </aside>
+    </main>
+
+    <div class="toast hidden" id="toast" role="alert"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

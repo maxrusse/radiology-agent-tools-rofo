@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+original-output/** whitespace=-blank-at-eof
+portable-apps/** whitespace=-blank-at-eof

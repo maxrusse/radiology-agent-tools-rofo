@@ -3,8 +3,12 @@ const { test, expect } = require("@playwright/test");
 test("overview page has working assets and application links", async ({ page, request }, testInfo) => {
   await page.goto("/");
   await expect(page).toHaveTitle("Radiology Agent Tools");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("radiologische Agenten-Tools");
-  await expect(page.getByText("gpt-5.6-sol", { exact: true }).first()).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Bosniak-Klassifikation");
+  await expect(page.getByRole("link", { name: "Bosniak-Rechner öffnen" }).first()).toBeVisible();
+  await expect(page.getByText("gpt-5.6-sol", { exact: true })).toHaveCount(0);
+  await expect(page.locator("body")).not.toContainText("transparent dokumentiert");
+  await expect(page.getByText(/eine DICOM-Uploadfunktion besteht hier nicht/)).toBeVisible();
+  await expect(page.getByText(/not approved medical devices/)).toBeVisible();
 
   const images = page.locator("main img");
   await expect(images).toHaveCount(2);
